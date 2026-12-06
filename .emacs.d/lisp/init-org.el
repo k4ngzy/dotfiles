@@ -26,8 +26,7 @@
          ("C-c c" . org-capture)
          ("C-c b" . org-switchb))
   :hook ((org-mode . visual-line-mode)
-         (org-mode . flyspell-mode)
-         (org-mode . org-modern-mode)) ; 启用现代视觉效果
+         (org-mode . flyspell-mode)) ; org-modern 由 global-org-modern-mode 全局启用
   :config
   ;; 基础行为设置 (来自 V2)
   (setq org-auto-align-tags nil
@@ -60,7 +59,10 @@
         org-agenda-current-time-string "◀── now ─────────────────────────────────────────────────")
 
   ;; 快捷输入模板 (<s 展开代码块)
-  (require 'org-tempo))
+  (require 'org-tempo)
+
+  ;; 内联图片放大一倍（image-scaling-factor 作用于所有图片渲染）
+  (setq image-scaling-factor 2.0))
 
 ;; =============================================================================
 ;; 3. 视觉增强 (Org-Modern)

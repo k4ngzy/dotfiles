@@ -14,6 +14,21 @@
   :straight t)
 
 ;; ==========================================
+;; 1.5 Perspective: Dashboard 的 Restore 按钮依赖它恢复会话
+;; ==========================================
+(use-package perspective
+  :straight t
+  :demand t
+  :custom
+  (persp-mode-prefix-key (kbd "C-x x")) ; perspective 命令前缀
+  ;; 与 dashboard 的 restore-session 读取的路径保持一致
+  (persp-state-default-file (expand-file-name "persp-confs" user-emacs-directory))
+  :config
+  (persp-mode 1)
+  ;; 退出时自动保存会话,供下次 Restore
+  (add-hook 'kill-emacs-hook #'persp-state-save))
+
+;; ==========================================
 ;; 2. Dashboard 主配置
 ;; ==========================================
 (use-package dashboard
@@ -115,7 +130,7 @@
   (dashboard-projects-backend 'project-el)
   
   ;; 横幅设置 (请确保路径下有该图片)
-  (dashboard-startup-banner (expand-file-name "assets/GNUEmacs.png" user-emacs-directory))
+  (dashboard-startup-banner (expand-file-name "assets/ATLUSEmacs.png" user-emacs-directory))
   (dashboard-image-banner-max-width 400)
   
   ;; 显示项

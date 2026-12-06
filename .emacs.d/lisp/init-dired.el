@@ -10,9 +10,7 @@
   dired
   :straight nil
   :config
-  (setq
-   dired-listing-switches
-   "-l -a --human-readable --group-directories-first --no-group --time-style=iso")
+  ;; dired-listing-switches 由下方 dirvish 的 :config 统一设置
   ;; this command is useful when you want to close the window of `dirvish-side'
   ;; automatically when opening a file
   (put 'dired-find-alternate-file 'disabled nil))

@@ -1,7 +1,22 @@
 ;;; init-python.el --- Python IDE
 
+;; 关闭 REPL 原生补全检测,避免 readline 警告(回退补全仍可用,eglot 不受影响)
+(use-package python
+  :straight nil
+  :config
+  (setq python-shell-completion-native-enable nil))
+
 ;; 使用 tree-sitter python
 (add-to-list 'major-mode-remap-alist '(python-mode . python-ts-mode))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;; pet: 自动识别项目虚拟环境 (uv/poetry/conda...)
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+(use-package pet
+  :ensure t
+  :config
+  (add-hook 'python-base-mode-hook 'pet-mode -10))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;; LSP

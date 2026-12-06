@@ -21,13 +21,6 @@
   
   (advice-add 'copilot--handle-error :around #'my/copilot-quiet-error-h)
 
-  ;; 2. 优化已有的 message 拦截 (确保匹配更精准)
-  (defun my/silence-copilot-cancel-error (orig-fun format-string &rest args)
-    (let ((msg (condition-case nil (apply #'format format-string args) (error ""))))
-      (unless (string-match-p "textDocument/inlineCompletion failed: (:code -32800" msg)
-        (apply orig-fun format-string args))))
-  (advice-add 'message :around #'my/silence-copilot-cancel-error)
-
   ;; 由于 `lisp-indent-offset' 的默认值是 nil，在编辑 elisp 时每敲一个字
   ;; 符都会跳出一个 warning，将其默认值设置为 t 以永不显示这个 warning
   (setq-default copilot--indent-warning-printed-p t
@@ -40,8 +33,8 @@
       (apply original-function args)))
   (advice-add 'copilot--get-source :around #'my-copilot-get-source-suppress-warning)
 
-  (define-key copilot-mode-map (kbd "<tab>") 'copilot-accept-completion)
-  (define-key copilot-mode-map (kbd "C-<right>") 'copilot-accept-completion-by-word))
+  (define-key copilot-mode-map (kbd "C-'") 'copilot-accept-completion)
+  (define-key copilot-mode-map (kbd "C-;") 'copilot-accept-completion-by-word))
 
 (provide 'init-copilot)
 ;; init-copilot.el ends here

@@ -1,0 +1,14 @@
+# 运行时产物不入库
+.emacs.d/straight/
+.emacs.d/elpa/
+.emacs.d/var/
+.emacs.d/etc/
+.emacs.d/eln-cache/
+.emacs.d/auto-save-list/
+.emacs.d/tree-sitter/
+.emacs.d/tutorial/
+.emacs.d/persp-confs
+.emacs.d/projectile-frecency.eld
+*.elc
+*~
+.#*

@@ -4,7 +4,14 @@
 ;;
 ;;; Code:
 
-(setopt initial-major-mode 'fundamental-mode) ; default mode for the *scratch* buffer
+;; 从桌面快捷方式等非终端方式启动时,同步 login shell 的 PATH
+;; (否则 nvm/pyenv 等通过 shell rc 配置的工具链会找不到)
+(use-package exec-path-from-shell
+  :ensure t
+  :config
+  (exec-path-from-shell-initialize))
+
+;; (setopt initial-major-mode 'fundamental-mode) ; default mode for the *scratch* buffer
 (setopt display-time-default-load-average nil) ; this information is useless for most
 ;; Don't delete files diretly
 (setq delete-by-moving-to-trash t)
@@ -153,6 +160,20 @@
             (/ (+ (plist-get info :parent-frame-height)
                   (* 2 (plist-get info :font-height)))
                2)))))
+
+;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+;;;
+;;;   自动配对 (内置 electric-pair-mode)
+;;;
+
+(electric-pair-mode 1)
+
+;; Python: 字符串/注释内也启用引号配对(python-ts-mode 同样生效)
+(add-hook 'python-base-mode-hook
+          (lambda ()
+            (setq-local electric-pair-text-pairs
+                        (append electric-pair-text-pairs
+                                '((?\' . ?\') (?\" . ?\"))))))
 
 (provide 'init-base)
 ;;; init-base.el ends here

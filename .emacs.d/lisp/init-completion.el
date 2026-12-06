@@ -43,7 +43,6 @@
    ;; Searching
    ("M-s r" . consult-ripgrep)
    ("M-s l" . consult-line) ; Alternative: rebind C-s to use
-   ("M-s s" . consult-line) ; consult-line instead of isearch, bind
    ("M-s L" . consult-line-multi) ; isearch to M-s s
    ("M-s o" . consult-outline)
    ;; Isearch integration
@@ -60,8 +59,7 @@
 (use-package
   embark
   :ensure t
-  :after avy
-  :bind (("C-c a" . embark-act)) ; bind this to an easy key to hit
+  :bind (("C-c ;" . embark-act)) ; bind this to an easy key to hit (avoid clash with org-agenda's C-c a)
   :init
   ;; Add the option to run embark when using avy
   ;; suitable for operation word
@@ -75,7 +73,8 @@
 
   ;; After invoking avy-goto-char-timer, hit "." to run embark at the next
   ;; candidate you select
-  (setf (alist-get ?. avy-dispatch-alist) 'my/avy-action-embark))
+  (with-eval-after-load 'avy
+    (setf (alist-get ?. avy-dispatch-alist) 'my/avy-action-embark)))
 
 (use-package embark-consult :ensure t)
 
@@ -117,7 +116,7 @@
   (corfu-cycle t)
   (corfu-auto-delay 0.1)
   (corfu-auto-prefix 2)
-  (corfu-preselect 'prompt)
+  (corfu-preselect 'first)
   (corfu-auto-trigger ".") ;; Custom trigger characters
   (corfu-quit-no-match 'separator) ;; or t
   :bind
