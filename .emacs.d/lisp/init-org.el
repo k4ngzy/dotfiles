@@ -61,6 +61,15 @@
   ;; 快捷输入模板 (<s 展开代码块)
   (require 'org-tempo)
 
+  ;; 公式预览与中文 PDF 导出统一使用 XeLaTeX，避免 latex 无法加载 fontspec。
+  (setq org-preview-latex-default-process 'dvisvgm)
+  (let ((process (assq 'dvisvgm org-preview-latex-process-alist)))
+    (setf (plist-get (cdr process) :programs) '("xelatex" "dvisvgm")
+          (plist-get (cdr process) :description) "xdv > svg"
+          (plist-get (cdr process) :image-input-type) "xdv"
+          (plist-get (cdr process) :latex-compiler)
+          '("xelatex -interaction nonstopmode -no-pdf -output-directory %o %f")))
+
   ;; 内联图片放大一倍（image-scaling-factor 作用于所有图片渲染）
   (setq image-scaling-factor 2.0))
 

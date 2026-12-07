@@ -101,6 +101,7 @@
 ;; Default frame configuration
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(setq default-frame-alist
-      '((fullscreen . maximized)))
+;; 用 add-to-list 保留 scroll-bar-mode、window-divider 等已写入的 frame 参数。
+(add-to-list 'default-frame-alist '(fullscreen . maximized))
+(add-to-list 'default-frame-alist '(vertical-scroll-bars . nil))
 ;;; early-init.el ends here

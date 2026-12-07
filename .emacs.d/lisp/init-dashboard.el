@@ -63,25 +63,36 @@
               (straight-pull-all))
             success))))
   
-  (dashboard-setup-startup-hook)
+  ;; emacsclient -c 没有指定文件时，显示 Dashboard；指定文件时仍直接打开文件。
+  ;; dashboard-open 会强制刷新，避免复用 daemon 启动时未缩放的图片。
+  (setq initial-buffer-choice #'dashboard-open)
 
   :config
+  (dashboard-setup-startup-hook)
+
   ;; --- 自定义功能函数 ---
 
   (defun restore-session ()
-    "使用 perspective 恢复上一次的会话。"
+    "在当前 frame 恢复 Perspective 会话，并保留恢复后的窗口布局。"
     (interactive)
     (message "Restoring previous session...")
     (condition-case err
         (progn
-          ;; 确保你已经安装并启用了 perspective 插件
-          (if (fboundp 'persp-state-load)
-              (progn
+          (unless (fboundp 'persp-state-load)
+            (user-error "Perspective 插件未加载，无法恢复会话"))
+          (let ((existing-frames (frame-list)))
+            (unwind-protect
                 (persp-state-load (expand-file-name "persp-confs" user-emacs-directory))
-                (quit-window t)
-                (message "Restoring previous session...done"))
-            (user-error "Perspective 插件未加载，无法恢复会话")))
-      (error 
+              ;; persp-state-load 会为保存的每个额外 frame 新建窗口；
+              ;; daemon 还会保存不可见初始 frame，这里只保留当前 frame 的布局。
+              (dolist (frame (frame-list))
+                (unless (or (memq frame existing-frames)
+                            (not (frame-live-p frame)))
+                  (delete-frame frame)))))
+          ;; 不能在这里 quit-window：恢复后的 window 保存了 Dashboard 历史，
+          ;; 退出窗口会立刻重新显示 Dashboard，掩盖已经恢复的会话。
+          (message "Restoring previous session...done"))
+      (error
        (message "Restore failed: %s" (error-message-string err)))))
 
   (defvar dashboard-recover-layout-p nil "是否需要恢复布局。")

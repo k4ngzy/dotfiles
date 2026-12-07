@@ -9,6 +9,7 @@
 (use-package vterm
   :ensure t
   :commands vterm
+  :bind ("C-c v" . vterm)
   :custom
   ;; 滚动回溯行数
   (vterm-max-scrollback 10000)

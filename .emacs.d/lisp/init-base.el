@@ -38,6 +38,8 @@
 (setq sentence-end-double-space nil)
 ;; close system bell
 (setq ring-bell-function 'ignore)
+;; 确认提示使用 y/n，不再要求输入完整的 yes/no
+(setopt use-short-answers t)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;

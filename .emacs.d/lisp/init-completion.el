@@ -118,7 +118,7 @@
   (corfu-auto-prefix 2)
   (corfu-preselect 'first)
   (corfu-auto-trigger ".") ;; Custom trigger characters
-  (corfu-quit-no-match 'separator) ;; or t
+  (corfu-quit-no-match t) ; 没有匹配候选时立即关闭补全框
   :bind
   (:map corfu-map
         ("TAB" . corfu-insert)
